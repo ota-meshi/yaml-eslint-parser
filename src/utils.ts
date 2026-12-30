@@ -231,7 +231,9 @@ function findAnchor(node: YAMLAlias): YAMLAnchor | null {
     }
     p = p.parent;
   }
-  const anchors = doc!.anchors[node.name];
+  const anchors = Object.prototype.hasOwnProperty.call(doc!.anchors, node.name)
+    ? doc!.anchors[node.name]
+    : null;
   if (!anchors) {
     return null;
   }

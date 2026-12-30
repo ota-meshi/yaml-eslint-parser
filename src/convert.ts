@@ -1532,7 +1532,10 @@ function convertAnchor(
     ...loc,
   };
 
-  const anchors = doc.anchors[name] || (doc.anchors[name] = []);
+  // `anchors` is a plain object, so a name such as `constructor` must not read an inherited member.
+  const anchors = Object.prototype.hasOwnProperty.call(doc.anchors, name)
+    ? doc.anchors[name]
+    : (doc.anchors[name] = []);
   anchors.push(ast);
 
   const punctuatorRange: Range = [loc.range[0], loc.range[0] + 1];
